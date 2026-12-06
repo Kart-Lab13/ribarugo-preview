@@ -26,16 +26,17 @@ jobs:
       - name: Unpack binary assets
         run: |
           set -euo pipefail
-          if [ -f bin-assets.tar.gz ]; then
-            tar -xzf bin-assets.tar.gz
-            rm -f bin-assets.tar.gz
-          elif ls bin-assets.part-* >/dev/null 2>&1; then
-            cat bin-assets.part-* | tar -xzf -
-            rm -f bin-assets.part-*
-          else
-            echo "No binary asset archive found" >&2
+          if ! ls bin-assets.part-*.b64 >/dev/null 2>&1; then
+            echo "No binary asset parts found" >&2
             exit 1
           fi
+          : > bin-assets.tar.gz
+          for f in bin-assets.part-*.b64; do
+            base64 -d "$f" >> bin-assets.tar.gz
+            rm -f "$f"
+          done
+          tar -xzf bin-assets.tar.gz
+          rm -f bin-assets.tar.gz
           test -f logo.png
           test -f frames/desktop/frame-0001.webp
           test -f _astro/manrope-latin-400-normal.PaqtzbVb.woff2
