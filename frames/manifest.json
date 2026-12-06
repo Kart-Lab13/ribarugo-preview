@@ -1,0 +1,21 @@
+{
+  "duration": 10.041667,
+  "desktop": {
+    "dir": "/ribarugo-preview/frames/desktop",
+    "count": 180,
+    "width": 1280,
+    "height": 720
+  },
+  "mobile": {
+    "dir": "/ribarugo-preview/frames/mobile",
+    "count": 96,
+    "width": 854,
+    "height": 480
+  },
+  "posters": {
+    "front": "/ribarugo-preview/posters/front.webp",
+    "xray": "/ribarugo-preview/posters/xray.webp",
+    "axle": "/ribarugo-preview/posters/axle.webp",
+    "spring": "/ribarugo-preview/posters/spring.webp"
+  }
+}
